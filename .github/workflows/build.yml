@@ -6,6 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o GCamLite.zip -d proje
+      - name: Duzeltme uygula
+        run: sed -i 's/buf\.get()/buf.getFloat()/g' proje/app/src/main/java/com/example/gcamlite/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
